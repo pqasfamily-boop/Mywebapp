@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เข็มมุ่ง รพ.เบตง 2569</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sarabun',Arial,sans-serif;background:#050814;color:#e2f1ff;font-size:13px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.page{max-width:100%;margin:0 auto;padding:112px 18px 12px}
+
+/* HEADER */
+.header{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,#001133,#004080);border-radius:12px;padding:12px 18px;margin:0;color:#00f0ff;width:50%;min-width:280px;max-width:100%;gap:4px;box-shadow:0 0 15px rgba(0,240,255,0.4), inset 0 0 8px rgba(0,240,255,0.2); border:1px solid rgba(0,240,255,0.5)}
+.header-title{font-size:20px;font-weight:700;letter-spacing:.06em;text-shadow:0 0 8px rgba(0,240,255,0.6)}
+.header-sub{font-size:11px;opacity:.9;margin-top:2px;color:#a1c9f2}
+.header-right{text-align:center;font-size:10px;opacity:.8;color:#a1c9f2}
+.header-right b{font-size:13px;font-weight:700;display:inline-block;margin-left:4px;opacity:1;color:#fff;text-shadow:0 0 5px rgba(255,255,255,0.5)}
+
+/* SUMMARY */
+.summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.sum-box{border-radius:9px;padding:8px 10px;text-align:center;border:1px solid rgba(0,240,255,0.2);background:rgba(10,20,40,0.7);backdrop-filter:blur(8px)}
+.sum-box .n{font-size:28px;font-weight:800;line-height:1}
+.sum-box .l{font-size:10px;font-weight:600;margin-top:2px}
+.s-total{color:#00f0ff;box-shadow:0 0 10px rgba(0,240,255,0.1)}
+.s-pass{color:#39ff14;border-color:rgba(57,255,20,0.3);box-shadow:0 0 10px rgba(57,255,20,0.1)}
+.s-fail{color:#ff0055;border-color:rgba(255,0,85,0.3);box-shadow:0 0 10px rgba(255,0,85,0.1)}
+
+/* SECTION */
+.sec{display:flex;align-items:center;gap:8px;border-radius:8px;padding:10px 14px;margin:16px 0 6px;font-weight:800;font-size:15.5px;box-shadow:0 0 10px rgba(0,240,255,0.15);background:linear-gradient(120deg,rgba(0,40,80,0.8),rgba(0,10,30,0.9));border:1px solid rgba(0,240,255,0.3);color:#00f0ff;text-shadow:0 0 5px rgba(0,240,255,0.4)}
+.sec-tag{font-size:10.5px;background:rgba(0,240,255,0.15);padding:3px 10px;border-radius:12px;font-weight:700;margin-left:auto;color:#00f0ff;border:1px solid rgba(0,240,255,0.5);box-shadow:0 0 5px rgba(0,240,255,0.2)}
+.sub-lbl{font-size:11.5px;font-weight:700;letter-spacing:.05em;margin:6px 0 6px 2px;color:#00f0ff;text-shadow:0 0 4px rgba(0,240,255,0.3)}
+
+/* GRIDS */
+.g1{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:6px}
+.g2{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:6px}
+.g3{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:6px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px}
+
+@media(min-width:768px){
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr 1fr 1fr}
+}
+
+/* KPI CARD */
+.kc{background:rgba(10,15,30,0.8);backdrop-filter:blur(10px);border-radius:9px;padding:10px 12px;border:1px solid rgba(0,240,255,0.25);display:flex;flex-direction:column;justify-content:space-between;height:100%;box-shadow:0 0 15px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,240,255,0.02)}
+.kc-num{font-size:9.5px;font-weight:700;color:#00f0ff;letter-spacing:.1em;margin-bottom:3px;text-transform:uppercase;text-shadow:0 0 5px rgba(0,240,255,0.3)}
+.kc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:2px;min-height:48px}
+.kc-title{font-size:14.5px;font-weight:700;color:#e2f1ff;line-height:1.3;flex:1;text-shadow:0 0 2px rgba(255,255,255,0.2)}
+.kc-meta{font-size:13px;color:#8a9bb2;margin-bottom:4px}
+
+/* TARGET PILL */
+.tpill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;background:rgba(176,0,255,0.15);border:1px solid rgba(176,0,255,0.5);color:#d080ff;white-space:nowrap;flex-shrink:0;text-align:center;line-height:1.2;box-shadow:0 0 8px rgba(176,0,255,0.3)}
+
+/* BADGE */
+.badge{display:inline-flex;flex-direction:column;align-items:center;padding:3px 8px;border-radius:6px;font-size:11.5px;font-weight:700;white-space:nowrap;flex-shrink:0;line-height:1.2;box-shadow:0 0 8px rgba(0,0,0,0.5)}
+.bp{background:rgba(57,255,20,0.15);color:#39ff14;border:1px solid rgba(57,255,20,0.5);box-shadow:0 0 8px rgba(57,255,20,0.3)}
+.bf{background:rgba(255,0,85,0.15);color:#ff0055;border:1px solid rgba(255,0,85,0.5);box-shadow:0 0 8px rgba(255,0,85,0.3)}
+.bw{background:rgba(255,200,0,0.15);color:#ffd700;border:1px solid rgba(255,200,0,0.5);box-shadow:0 0 8px rgba(255,200,0,0.3)}
+
+/* CHART WRAPPER */
+.cw{position:relative;width:100%;height:110px}
+
+/* LEGEND */
+.leg{display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.leg span{display:flex;align-items:center;gap:4px;font-size:10px;color:#a1c9f2;font-weight:500}
+.leg b{display:inline-block;width:14px;height:2.5px;border-radius:1px;flex-shrink:0;box-shadow:0 0 5px currentColor}
+.leg-dash{border-top:2px dashed #00f0ff;background:none!important;height:0!important;width:14px!important;box-shadow:none!important}
+
+/* MINI BAR */
+.mini-bar{height:5px;background:rgba(255,255,255,0.1);border-radius:3px;margin-top:4px;overflow:hidden;box-shadow:inset 0 0 4px rgba(0,0,0,0.5)}
+.mini-fill{height:100%;border-radius:3px;box-shadow:0 0 5px currentColor}
+
+/* MONTH BOXES */
+.month-row{display:flex;gap:4px;margin-top:6px}
+.mo{border-radius:5px;padding:4px 3px;text-align:center;flex:1;min-width:0;background:rgba(10,20,40,0.8)!important;border:1px solid rgba(0,240,255,0.2)!important;box-shadow:inset 0 0 5px rgba(0,0,0,0.5)}
+.mo-red{background:rgba(255,0,85,0.15)!important;border-color:rgba(255,0,85,0.5)!important}
+.mo-green{background:rgba(57,255,20,0.15)!important;border-color:rgba(57,255,20,0.5)!important}
+.mo .n{font-size:13px;font-weight:800;line-height:1;color:#e2f1ff!important}
+.mo .l{font-size:8px;font-weight:600;margin-top:2px;color:#8a9bb2!important}
+
+/* QUARTER */
+.qb{border-radius:6px;padding:5px 4px;text-align:center}
+.qb .n{font-size:13px;font-weight:800;line-height:1;color:#e2f1ff!important}
+.qb .l{font-size:8px;font-weight:600;margin-top:2px;line-height:1.3;color:#8a9bb2!important}
+.qb-active{background:rgba(0,240,255,0.15)!important;border:1.5px solid rgba(0,240,255,0.7)!important;box-shadow:0 0 12px rgba(0,240,255,0.3)}
+.qb-wait{background:rgba(255,255,255,0.05)!important;border:1.5px dashed rgba(255,255,255,0.2)!important;opacity:.6}
+
+/* STRUCTURED ACCUMULATION BOXES */
+.accum{display:flex;flex-direction:column;gap:5px;padding:8px 10px;border-radius:8px;margin-top:8px}
+.accum-pass{background:rgba(57,255,20,0.08);border:1px solid rgba(57,255,20,0.4);box-shadow:inset 0 0 12px rgba(57,255,20,0.1)}
+.accum-fail{background:rgba(255,0,85,0.08);border:1px solid rgba(255,0,85,0.4);box-shadow:inset 0 0 12px rgba(255,0,85,0.1)}
+
+.accum-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:4px}
+.accum-period{font-size:10px;font-weight:700;color:#8a9bb2;text-transform:uppercase}
+
+.accum-mid{display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin:1px 0}
+.accum-val{font-size:16px;font-weight:800;letter-spacing:-0.01em;text-shadow:0 0 5px currentColor}
+.accum-pass .accum-val{color:#39ff14}
+.accum-fail .accum-val{color:#ff0055}
+
+.accum-eval-badge{font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;display:inline-flex;align-items:center;gap:2px}
+.accum-pass .accum-eval-badge{background:rgba(57,255,20,0.2);color:#39ff14;border:1px solid rgba(57,255,20,0.4)}
+.accum-fail .accum-eval-badge{background:rgba(255,0,85,0.2);color:#ff0055;border:1px solid rgba(255,0,85,0.4)}
+
+.accum-details{font-size:10.5px;line-height:1.4;background:rgba(0,0,0,0.4);padding:4px 8px;border-radius:5px;color:#a1c9f2;font-weight:500;border:1px solid rgba(255,255,255,0.1)}
+.accum-details b{font-weight:700;color:#00f0ff}
+
+.accum-timeline{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.accum-timeline-lbl{font-size:9.5px;font-weight:700;color:#8a9bb2;margin-right:2px}
+.accum-timeline-pill{font-size:9.5px;font-weight:600;padding:1px 5px;border-radius:3px;background:rgba(0,0,0,0.5);border:1px solid rgba(0,240,255,0.3);color:#00f0ff}
+
+/* SPECIAL LAYOUT FOR KPI6: HALF WIDTH ON DESKTOP */
+.half-width-container{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:768px){
+  .half-width-container{grid-template-columns:1fr 1fr}
+}
+
+/* FOOTER */
+.footer{text-align:center;font-size:10px;color:#8a9bb2;margin-top:16px;padding-top:10px;border-top:1px solid rgba(0,240,255,0.2)}
+
+@media print{
+  body{background:#fff}
+  .page{padding:6px}
+  .kc,.sec{break-inside:avoid}
+}
+
+
+/* NOTE MODAL */
+.note-btn{background:rgba(0,240,255,0.1);border:1px solid rgba(0,240,255,0.4);color:#00f0ff;border-radius:4px;padding:2px 6px;font-size:11px;cursor:pointer;margin-left:4px;transition:0.2s}
+.note-btn:hover{background:rgba(0,240,255,0.3);box-shadow:0 0 8px rgba(0,240,255,0.4)}
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,5,15,0.85);z-index:9999;backdrop-filter:blur(4px);justify-content:center;align-items:center;padding:20px}
+.modal-box{background:linear-gradient(135deg,#0a1024,#001133);border:1px solid rgba(0,240,255,0.4);border-radius:12px;width:96vw;height:96vh;min-width:320px;padding:20px;box-shadow:0 0 20px rgba(0,240,255,0.2);display:flex;flex-direction:column;gap:12px}
+.modal-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:10px}
+.modal-title{font-size:16px;font-weight:700;color:#00f0ff;text-shadow:0 0 5px rgba(0,240,255,0.4)}
+.modal-close{background:none;border:none;color:#ff0055;font-size:20px;cursor:pointer;line-height:1}
+.modal-textarea{width:100%;flex:1;background:rgba(0,0,0,0.4);border:1px solid rgba(0,240,255,0.2);border-radius:8px;color:#e2f1ff;padding:12px;font-family:inherit;font-size:13px;resize:none;outline:none}
+.modal-textarea:focus{border-color:#00f0ff;box-shadow:0 0 8px rgba(0,240,255,0.2)}
+.modal-footer{display:flex;justify-content:flex-end;gap:8px}
+.btn-save{background:rgba(57,255,20,0.2);border:1px solid rgba(57,255,20,0.5);color:#39ff14;padding:6px 16px;border-radius:6px;cursor:pointer;font-weight:700;transition:0.2s}
+.btn-save:hover{background:rgba(57,255,20,0.4);box-shadow:0 0 10px rgba(57,255,20,0.3)}
+.btn-cancel{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#ccc;padding:6px 16px;border-radius:6px;cursor:pointer;transition:0.2s}
+.btn-cancel:hover{background:rgba(255,255,255,0.2)}
+</style>
+</head>
+<body>
+<div class="page">
+
+
+<div class="header">
+  <div>
+    <div class="header-title">เข็มมุ่ง โรงพยาบาลเบตง 2569</div>
+    <div class="header-sub">ตุลาคม 2568 – กันยายน 2569 &nbsp;|&nbsp; รายงานสะสม ต.ค. 68 – เม.ย. 69 (7 เดือน)</div>
+  </div>
+  <div class="header-right">อัปเดตล่าสุด<b>เมษายน 2569</b></div>
+</div>
+
+<div class="summary">
+  <div class="sum-box s-total"><div class="n">11</div><div class="l">ตัวชี้วัดทั้งหมด</div></div>
+  <div class="sum-box s-pass"><div class="n">6</div><div class="l">ผ่านเป้าหมาย</div></div>
+  <div class="sum-box s-fail"><div class="n">5</div><div class="l">ต้องพัฒนา</div></div>
+</div>
+
+<div class="sec" style="background:linear-gradient(120deg,rgba(10,50,20,0.8),rgba(5,20,10,0.9)); border-color:rgba(100,255,100,0.3);">
+  🏥 1. พัฒนาระบบบริการ <span class="sec-tag">ตัวชี้วัด 1–5</span>
+</div>
+<div class="sub-lbl" style="color:#3B6D11">1.1 ลดอัตราการตาย</div>
+
+<div class="g3">
+  <div class="kc">
+    <div>
+      <div class="kc-num">ตัวชี้วัด 1</div>
+      <div class="kc-head">
+        <div class="kc-title">อัตราตายทารกแรกเกิด 0–28 วัน</div>
+        <span class="tpill">เป้า ≤ 4 ต่อพัน</span>
+      </div>
+      <div class="leg"><span><b style="background:#97C459"></b>ค่าจริง (‰)</span><span><b class="leg-dash" style="color:#888;width:14px"></b>เป้า 4‰</span></div>
+      <div class="cw"><canvas id="ch1"></canvas></div>
+    </div>
+    
+    <div class="accum accum-fail">
+      <div class="accum-top">
+        <span class="accum-period">สะสม 7 เดือน (ต.ค.68–เม.ย.69)</span>
+        <span class="badge bf">ต้องพัฒนา</span>
+      </div>
+      <div class="accum-mid">
+        <div class="accum-val">8.90 ต่อพันเกิดมีชีพ</div>
+        <span class="accum-eval-badge">เกินเป้า ≤ 4 ✗</span>
+      </div>
+      <div class="accum-details">
+        ทารกแรกเกิดมีชีพ <b>337</b> ราย &nbsp;|&nbsp; เสียชีวิต <b>3</b> ราย
+      </div>
+      <div class="accum-timeline">
+        <span class="accum-timeline-lbl">เสียชีวิต:</span>
+        <span class="accum-timeline-pill">ธ.ค. 68 : 1 ราย</span>
+        <span class="accum-timeline-pill">มี.ค. 69 : 1 ราย</span>
+        <span class="accum-timeline-pill">เม.ย. 69 : 1 ราย</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="kc">
+    <div>
+      <div class="kc-num">ตัวชี้วัด 2</div>
+      <div class="kc-head">
+        <div class="kc-title">อัตราตาย STEMI</div>
+        <span class="tpill">เป้า &lt; 9%</span>
+      </div>
+      <div class="leg"><span><b style="background:#E24B4A"></b>ค่าจริง (%)</span><span><b class="leg-dash"></b>เป้า 9%</span></div>
+      <div class="cw"><canvas id="ch2"></canvas></div>
+    </div>
+
+    <div class="accum accum-fail">
+      <div class="accum-top">
+        <span class="accum-period">สะสม 7 เดือน (ต.ค.68–เม.ย.69)</span>
+        <span class="badge bf">ต้องพัฒนา</span>
+      </div>
+      <div class="accum-mid">
+        <div class="accum-val">23.81%</div>
+        <span class="accum-eval-badge">เกินเป้า 9% ✗</span>
+      </div>
+      <div class="accum-details">
+        ผู้ป่วย STEMI ทั้งหมด <b>21</b> ราย &nbsp;|&nbsp; เสียชีวิต <b>5</b> ราย
+      </div>
+      <div class="accum-timeline" style="gap:2px">
+        <span class="accum-timeline-lbl">เสียชีวิต:</span>
+        <span class="accum-timeline-pill">พ.ย. : 1</span>
+        <span class="accum-timeline-pill">ธ.ค. : 1</span>
+        <span class="accum-timeline-pill">ม.ค. : 2</span>
+        <span class="accum-timeline-pill">ก.พ. : 1</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="kc">
+    <div>
+      <div class="kc-num">ตัวชี้วัด 3</div>
+      <div class="kc-head">
+        <div class="kc-title">อัตราตายจาก Sepsis (ผู้ใหญ่)</div>
+        <span class="tpill">เป้า ≤ 12%</span>
+      </div>
+      <div class="leg"><span><b style="background:#EF9F27"></b>ค่าจริง (%)</span><span><b class="leg-dash"></b>เป้า 12%</span></div>
+      <div class="cw"><canvas id="ch3"></canvas></div>
+    </div>
+
+    <div class="accum accum-pass">
+      <div class="accum-top">
+        <span class="accum-period">สะสม 7 เดือน (ต.ค.68–เม.ย.69)</span>
+        <span class="badge bp">ผ่าน</span>
+      </div>
+      <div class="accum-mid">
+        <div class="accum-val">9.32%</div>
+        <span class="accum-eval-badge">ต่ำกว่าเป้า 12% ✓</span>
+      </div>
+      <div class="accum-details">
+        ผู้ป่วย Sepsis ทั้งหมด <b>118</b> ราย &nbsp;|&nbsp; เสียชีวิต <b>11</b> ราย
+      </div>
+      <div class="accum-timeline" style="gap:2px">
+        <span class="accum-timeline-lbl">เสียชีวิต:</span>
+        <span class="accum-timeline-pill">ต.ค. : 2</span>
+        <span class="accum-timeline-pill">พ.ย. : 1</span>
+        <span class="accum-timeline-pill">ธ.ค. : 2</span>
+        <span class="accum-timeline-pill">ม.ค. : 2</span>
+        <span class="accum-timeline-pill">ก.พ. : 1</span>
+        <span class="accum-timeline-pill">มี.ค. : 1</span>
+        <span class="accum-timeline-pill">เม.ย. : 2</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sub-lbl" style="color:#3B6D11;margin-top:6px">1.2 พัฒนาศักยภาพการรักษา</div>
+<div class="g3">
+  <div class="kc">
+    <div>
+      <div class="kc-num">ตัวชี้วัด 4</div>
+      <div class="kc-head">
+        <div class="kc-title">อัตราคลอดก่อนกำหนด 28–34 สัปดาห์</div>
+        <span class="tpill">เป้า &lt; 8%</span>
+      </div>
+      <div class="leg"><span><b style="background:#1D9E75"></b>ค่าจริง (%)</span><span><b class="leg-dash"></b>เป้า 8%</span></div>
+      <div class="cw"><canvas id="ch4"></canvas></div>
+    </div>
+
+    <div class="accum accum-pass">
+      <div class="accum-top">
+        <span class="accum-period">สะสม 7 เดือน (ต.ค.68–เม.ย.69)</span>
+        <span class="badge bp">ผ่าน</span>
+      </div>
+      <div class="accum-mid">
+        <div class="accum-val">1.19%</div>
+        <span class="accum-eval-badge">ต่ำกว่าเป้า 8% ✓</span>
+      </div>
+      <div class="accum-details">
+        ทารกคลอดทั้งหมด <b>335</b> ราย &nbsp;|&nbsp; คลอดก่อนกำหนด <b>4</b> ราย
+      </div>
+      <div class="accum-timeline">
+        <span class="accum-timeline-lbl">คลอดก่อนกำหนด:</span>
+        <span class="accum-timeline-pill">ก.พ. 69 : 1 ราย</span>
+        <span class="accum-timeline-pill">มี.ค. 69 : 1 ราย</span>
+        <span class="accum-timeline-pill">เม.ย. 69 : 2 ราย</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="kc">
+    <div>
+      <div class="kc-num">ตัวชี้วัด 5</div>
+      <div class="kc-head">
+        <div class="kc-title">ร้อยละผู้ป่วย Fracture Around the Hip ได้รับการผ่าตัดภายใน 72 ชม.</div>
+        <span class="tpill">เป้า ≥ 70%</span>
+      </div>
+      <div class="leg"><span><b style="background:#378ADD"></b>ค่าจริง (%)</span><span><b class="leg-dash"></b>เป้า 70%</span></div>
+      <div class="cw"><canvas id="ch5"></canvas></div>
+    </div>
+
+    <div class="accum accum-pass">
+      <div class="accum-top">
+        <span class="accum-period">สะสม 7 เดือน (ต.ค.68–เม.ย.69)</span>
+        <span class="badge bp">ผ่าน</span>
+      </div>
+      <div class="accum-mid">
+        <div class="accum-val">87.50%</div>
+        <span class="accum-eval-badge">เกินเป้า 70% ✓</span>
+      </div>
+      <div class="accum-details">
+        ผ่าตัดทั้งหมด <b>8</b> ราย &nbsp;|&nbsp; ผ่าตัดภายใน 72 ชม. สำเร็จ <b>7</b> ราย
+      </div>
+      <div class="accum-timeline">
+        <span class="accum-timeline-lbl">หมายเหตุ:</span>
+        <span class="accum-timeline-pill" style="color:#791F1F;border-color:#F7C1C1">ม.ค. 69 : 1 ราย เกินเวลา 72 ชม. ✗</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec" style="background:linear-gradient(120deg,rgba(60,40,10,0.8),rgba(30,20,5,0.9)); border-color:rgba(255,180,50,0.3);">
+  💬 2. ลดข้อร้องเรียน <span class="sec-tag">ตัวชี้วัด 6</span>
+</div>
+
+<div class="g1" style="margin-bottom: 6px;">
+  <div class="kc">
+    <div>
+      <div class="kc-num">ตัวชี้วัด 6</div>
+      <div class="kc-head" style="margin-bottom:4px">
+        <div class="kc-title">จำนวนข้อร้องเรียนด้านพฤติกรรมบริการ</div>
+        <span class="tpill">เป้า ≤ 5 เรื่อง/ปี</span>
+      </div>
+      
+      <div class="month-row">
+        <div class="mo mo-red"><div class="n">1</div><div class="l">ต.ค. 68</div></div>
+        <div class="mo mo-red"><div class="n">1</div><div class="l">พ.ย. 68</div></div>
+        <div class="mo mo-green"><div class="n">0</div><div class="l">ธ.ค. 68</div></div>
+        <div class="mo mo-red"><div class="n">1</div><div class="l">ม.ค. 69</div></div>
+        <div class="mo mo-green"><div class="n">0</div><div class="l">ก.พ. 69</div></div>
+        <div class="mo mo-green"><div class="n">0</div><div class="l">มี.ค. 69</div></div>
+        <div class="mo mo-green"><div class="n">0</div><div class="l">เม.ย. 69</div></div>
+        <div class="mo"><div class="n">-</div><div class="l">พ.ค. 69</div></div>
+        <div class="mo"><div class="n">-</div><div class="l">มิ.ย. 69</div></div>
+        <div class="mo"><div class="n">-</div><div class="l">ก.ค. 69</div></div>
+        <div class="mo"><div class="n">-</div><div class="l">ส.ค. 69</div></div>
+        <div class="mo"><div class="n">-</div><div class="l">ก.ย. 69</div></div>
+      </div>
+    </div>
+    
+    <div class="accum accum-pass" style="margin-top:8px">
+      <div class="accum-top">
+        <span class="accum-period">สะสมรวม 7 เดือน (ต.ค.68–เม.ย.69)</span>
+        <span class="badge bp">ผ่าน</span>
+      </div>
+      <div class="accum-mid">
+        <div class="accum-val">3 เรื่อง</div>
+        <span class="accum-eval-badge">ต่ำกว่าเป้า 5 เรื่อง ✓</span>
+      </div>
+      <div class="accum-details">
+      </div>
+    </div>
+  </div>
+  <div></div>
+</div>
+
+<div class="sec" style="background:linear-gradient(120deg,rgba(10,40,80,0.8),rgba(5,20,40,0.9)); border-color:rgba(100,200,255,0.3);">
+  💻 3. พัฒนาระบบสารสนเทศ <span class="sec-tag">ตัวชี้วัด 7–8</span>
+</div>
+
+<div class="g2">
+  <div class="kc">
+    <div>
+      <div class="kc-num">ตัวชี้วัด 7</div>
+      <div class="kc-head">
+        <div class="kc-title">SMART Hospital</div>
+        <span class="tpill">เป้า ระดับทอง</span>
+      </div>
+    </div>
+    
+    <div class="accum accum-fail" style="margin-top:8px">
+      <div class="accum-top">
+        <span class="accum-period">สถานะปัจจุบัน 7 เดือน (ต.ค.68–เม.ย.69)</span>
+        <span class="badge bf">ต้องพัฒนา</span>
+      </div>
+      <div class="accum-mid">
+        <div class="accum-val" style="font-size:14.5px">ระดับเงิน <span style="font-size:11px; font-weight:500; color:#8a9bb2">(รอตรวจประเมินใหม่)</span></div>
+        <span class="accum-eval-badge">เป้าหมาย: ทอง ✗</span>
+      </div>
+      <div class="accum-details">
+      </div>
+    </div>
+  </div>
+
+  <div class="kc">
+    <div>
+      <div class="kc-num">ตัวชี้วัด 8</div>
+      <div class="kc-head">
+        <div class="kc-title">HAIT (ประเมินจากสมาคมเวชสารสนเทศไทย)</div>
+        <span class="tpill">เป้า ระดับ 1</span>
+      </div>
+    </div>
+
+    <div class="accum accum-fail" style="margin-top:8px">
+      <div class="accum-top">
+        <span class="accum-period">สถานะปัจจุบัน 7 เดือน (ต.ค.68–เม.ย.69)</span>
+        <span class="badge bf">ต้องพัฒนา</span>
+      </div>
+      <div class="accum-mid">
+        <div class="accum-val" style="font-size:14.5px">เตรียมรับการตรวจประเมิน</div>
+        <span class="accum-eval-badge">เป้าหมาย: ระดับ 1 ✗</span>
+      </div>
+      <div class="accum-details">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec" style="background:linear-gradient(120deg,rgba(40,20,70,0.8),rgba(20,10,40,0.9)); border-color:rgba(200,100,255,0.3);">
+  💰 4. พัฒนาระบบการเงิน การคลัง <span class="sec-tag">ตัวชี้วัด 9–11</span>
+</div>
+
+<div class="g3" style="align-items:start">
+  <div class="kc">
+    <div>
+      <div class="kc-num">ตัวชี้วัด 9</div>
+      <div class="kc-head">
+        <div class="kc-title">Sum Adj.RW ต่อเดือน</div>
+        <span class="tpill">เป้า ≥ 850/เดือน</span>
+      </div>
+      <div class="leg"><span><b style="background:#7F77DD"></b>RW จริง</span><span><b class="leg-dash"></b>เป้า 850</span></div>
+      <div class="cw"><canvas id="ch9"></canvas></div>
+    </div>
+
+    <div class="accum accum-pass">
+      <div class="accum-top">
+        <span class="accum-period">ค่าเฉลี่ยสะสม 7 เดือน (ต.ค.68–เม.ย.69)</span>
+        <span class="badge bp">ผ่าน</span>
+      </div>
+      <div class="accum-mid">
+        <div class="accum-val">860.33</div>
+        <span class="accum-eval-badge">เกินเป้า 850 ✓</span>
+      </div>
+      <div class="accum-details">
+      </div>
+    </div>
+  </div>
+
+  <div class="kc">
+    <div>
+      <div class="kc-num">ตัวชี้วัด 10</div>
+      <div class="kc-head">
+        <div class="kc-title">ร้อยละ Audit เวชระเบียนผู้ป่วยใน</div>
+        <span class="tpill">เป้า ≥ 80%</span>
+      </div>
+      <div class="leg"><span><b style="background:#E24B4A"></b>Audit (%)</span><span><b class="leg-dash"></b>เป้า 80%</span></div>
+      <div class="cw"><canvas id="ch10"></canvas></div>
+    </div>
+
+    <div class="accum accum-fail">
+      <div class="accum-top">
+        <span class="accum-period">ค่าเฉลี่ยสะสม 7 เดือน (ต.ค.68–เม.ย.69)</span>
+        <span class="badge bf">ต้องพัฒนา</span>
+      </div>
+      <div class="accum-mid">
+        <div class="accum-val">12.66%</div>
+        <span class="accum-eval-badge">ต่ำกว่าเป้า 80% ✗</span>
+      </div>
+      <div class="accum-details">
+      </div>
+    </div>
+  </div>
+
+  <div class="kc">
+    <div>
+      <div class="kc-num">ตัวชี้วัด 11</div>
+      <div class="kc-head" style="margin-bottom:4px">
+        <div class="kc-title">ร้อยละค่าใช้จ่าย Lab ลดลงเทียบกับปีที่ผ่านมา (รายไตรมาส)</div>
+        <span class="tpill">เป้า ลดลง &gt;10%</span>
+      </div>
+      <div class="g4" style="margin-top:5px">
+        <div class="qb qb-active">
+          <div class="n" style="color:#0C447C">-22.31%</div>
+          <div class="l" style="color:#185FA5">ไตรมาส 1<br><span style="font-weight:400">(ต.ค.–ธ.ค.)</span></div>
+        </div>
+        <div class="qb qb-active">
+          <div class="n" style="color:#0C447C">-4.69%</div>
+          <div class="l" style="color:#185FA5">ไตรมาส 2<br><span style="font-weight:400">(ม.ค.–มี.ค.)</span></div>
+        </div>
+        <div class="qb qb-wait">
+          <div class="n" style="color:#7DBEF0">—</div>
+          <div class="l" style="color:#7DBEF0">ไตรมาส 3<br><span style="font-weight:400">(เม.ย.–มิ.ย.)</span></div>
+        </div>
+        <div class="qb qb-wait">
+          <div class="n" style="color:#7DBEF0">—</div>
+          <div class="l" style="color:#7DBEF0">ไตรมาส 4<br><span style="font-weight:400">(ก.ค.–ก.ย.)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="accum accum-pass" style="margin-top:8px">
+      <div class="accum-top">
+        <span class="accum-period">สะสมรวม (2 ไตรมาส)</span>
+        <span class="badge bp">ผ่าน</span>
+      </div>
+      <div class="accum-mid">
+        <div class="accum-val">-14.08%</div>
+        <span class="accum-eval-badge">ลดลงเกินเป้า &gt;10% ✓</span>
+      </div>
+      <div class="accum-details">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  เข็มมุ่ง โรงพยาบาลเบตง ปีงบประมาณ 2569 &nbsp;|&nbsp; สรุปสะสม ต.ค. 2568 – เม.ย. 2569 &nbsp;|&nbsp; ผ่านเป้าหมาย 6 / 11 ตัวชี้วัด
+</div>
+
+
+
+
+</div><script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const M=['ต.ค.','พ.ย.','ธ.ค.','ม.ค.','ก.พ.','มี.ค.','เม.ย.'];
+const dk=true;
+const gc='rgba(0,240,255,0.15)';
+const tc='#a1c9f2';
+
+function passColor(val,target,isBelow){
+  if(val===null||val===undefined)return'transparent';
+  if(isBelow)return val<=target?'#39ff14':'#ff0055';
+  return val>=target?'#39ff14':'#ff0055';
+}
+
+/* ── data-label plugin ── */
+const DataLabelPlugin={
+  id:'alwaysLabels',
+  afterDatasetsDraw(chart){
+    const ctx=chart.ctx;
+    chart.data.datasets.forEach((ds,di)=>{
+      if(di!==0)return;
+      const meta=chart.getDatasetMeta(di);
+      const opts=chart.options._kpi||{};
+      const {target,isBelow,unit='',monthDeaths}=opts;
+      const chartTop=chart.chartArea.top;
+      meta.data.forEach((pt,i)=>{
+        const val=ds.data[i];
+        if(val===null||val===undefined)return;
+        const label=Number.isInteger(val)?val+unit:val.toFixed(val>=100?0:2)+unit;
+        const color=passColor(val,target,isBelow);
+        const x=pt.x;
+        /* push label above point; clamp so it never goes above chart area */
+        const rawY=pt.y-14;
+        const y=Math.max(chartTop+13,rawY);
+        ctx.save();
+        ctx.font='700 10px sans-serif';
+        const tw=ctx.measureText(label).width;
+        /* pill bg */
+        ctx.fillStyle='rgba(10,20,40,0.9)';
+        ctx.strokeStyle=color==='transparent'?'#555':color;
+        ctx.lineWidth=1.5;
+        ctx.beginPath();
+        ctx.roundRect(x-tw/2-4,y-12,tw+8,15,4);
+        ctx.fill();
+        ctx.stroke();
+        /* text */
+        ctx.fillStyle=color==='transparent'?'#a1c9f2':color;
+        ctx.textAlign='center';
+        ctx.textBaseline='bottom';
+        ctx.fillText(label,x,y);
+        /* monthDeaths: แสดงจำนวนเสียชีวิตเหนือ pill */
+        if(monthDeaths&&monthDeaths[i]!=null&&monthDeaths[i]>0){
+          const dl='เสียชีวิต '+monthDeaths[i]+' ราย';
+          ctx.font='600 9px sans-serif';
+          const dw=ctx.measureText(dl).width;
+          const dy=y-16;
+          ctx.fillStyle='rgba(255,255,255,0.95)';
+          ctx.strokeStyle='#A32D2D';
+          ctx.lineWidth=0.8;
+          ctx.beginPath();
+          ctx.roundRect(x-dw/2-3,dy-11,dw+6,13,3);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle='#A32D2D';
+          ctx.textAlign='center';
+          ctx.textBaseline='bottom';
+          ctx.fillText(dl,x,dy);
+        }
+        ctx.restore();
+      });
+    });
+  }
+};
+Chart.register(DataLabelPlugin);
+
+function mkLine(id,data,lineColor,target,unit,yMin,isBelow,extraOpts){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const ptColors=data.map(v=>passColor(v,target,isBelow));
+  const ds=[{
+    label:'ค่าจริง',data,
+    borderColor:lineColor,backgroundColor:lineColor+'15',
+    tension:0.35,pointRadius:5,pointHoverRadius:8,
+    pointBackgroundColor:ptColors,pointBorderColor:ptColors,
+    pointBorderWidth:2.5,fill:true,borderWidth:2.5,spanGaps:true
+  }];
+  if(target!==null){
+    ds.push({
+      label:'เป้าหมาย',
+      data:Array(7).fill(target),
+      borderColor:'#999',borderDash:[5,4],borderWidth:2,
+      pointRadius:0,fill:false
+    });
+  }
+  new Chart(el,{
+    type:'line',
+    data:{labels:M,datasets:ds},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      layout:{padding:{top:26,left:4,right:8,bottom:2}},
+      animation:{duration:0},
+      _kpi:{target,isBelow,unit,...(extraOpts||{})},
+      plugins:{
+        legend:{display:false},
+        alwaysLabels:{},
+        tooltip:{callbacks:{label:c=>{
+          const v=c.parsed.y;
+          if(v===null)return'';
+          if(c.datasetIndex===1)return'เป้าหมาย: '+v+(unit||'');
+          return 'ค่าจริง: '+v.toFixed(2)+(unit||'');
+        }}}
+      },
+      scales:{
+        x:{ticks:{color:tc,font:{size:10},autoSkip:false,maxRotation:0},grid:{color:gc},border:{display:false}},
+        y:{min:yMin!==undefined?yMin:0,ticks:{color:tc,font:{size:10},callback:v=>v+(unit||''),maxTicksLimit:5},grid:{color:gc},border:{display:false}}
+      }
+    }
+  });
+}
+
+/* แก้ไขค่าจริง (สะสม) ของตัวชี้วัดที่ 1 ตามจำนวนคนไข้รวมย้อนหลัง */
+mkLine('ch1',[0,0,6.37,4.76,4.02,6.83,8.90],'#97C459',4,'',0,true);
+mkLine('ch2',[0,25,33.33,44.44,28.57,23.81,23.81],'#E24B4A',9,'%',0,true);
+mkLine('ch3',[20,13.51,12.31,10.53,10.34,8.74,9.32],'#EF9F27',12,'%',0,true);
+mkLine('ch4',[0,0,0,0,0.40,0.69,1.19],'#1D9E75',8,'%',0,true);
+mkLine('ch5',[0,50,50,75,80,83.33,87.5],'#378ADD',70,'%',0,false);
+
+/* KPI9: ค่าเฉลี่ยสะสม = (sum ทุกเดือนจนถึงปัจจุบัน) / จำนวนเดือน */
+(function(){
+  const raw=[1109.91,879.83,829.22,786.79,747.21,836.83,832.53];
+  let sum=0;
+  const avg=raw.map((v,i)=>{sum+=v;return Math.round(sum/(i+1)*100)/100;});
+  mkLine('ch9',avg,'#7F77DD',850,'',600,false);
+})();
+
+/* KPI10: ค่าเฉลี่ยสะสม */
+(function(){
+  const raw=[6.07,9.35,2.58,36.02,10.67,10.86,13.05];
+  let sum=0;
+  const avg=raw.map((v,i)=>{sum+=v;return Math.round(sum/(i+1)*100)/100;});
+  mkLine('ch10',avg,'#E24B4A',80,'%',0,false);
+})();
+</script>
+
+
+
+
+
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+<div class="modal-overlay" id="noteModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="noteModalTitle">คำชี้แจง วิเคราะห์ปัญหา/แนวพัฒนา</div>
+      <button class="modal-close" onclick="closeNoteModal()">&times;</button>
+    </div>
+    <textarea class="modal-textarea" id="noteTextarea" placeholder="พิมพ์รายละเอียด หรือบทวิเคราะห์สำหรับตัวชี้วัดนี้..."></textarea>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeNoteModal()">ยกเลิก</button>
+      <button class="btn-save" onclick="saveNote()">บันทึก</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, set, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey:            "AIzaSyAz07C8pHkCGbRswlThu3NIwVoZmEkeELQ",
+    authDomain:        "dashboardkpi-cg2026.firebaseapp.com",
+    databaseURL:       "https://dashboardkpi-cg2026-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId:         "dashboardkpi-cg2026",
+    storageBucket:     "dashboardkpi-cg2026.firebasestorage.app",
+    messagingSenderId: "616161372378",
+    appId:             "1:616161372378:web:08120323ed61c155889de3",
+    measurementId:     "G-9W1WZ9M8Q6"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db  = getDatabase(app);
+
+  window._fb = { db, ref, set, get };
+  window.dispatchEvent(new Event('firebaseReady'));
+</script>
+
+<script>
+let currentKpiId = null;
+window.embeddedNotes = {};
+
+// ── Firebase helpers ──────────────────────────────────────
+const FB_NOTES_PATH = 'kenmung_notes'; // path ใน Realtime DB
+
+async function fbSaveNote(kpiId, text) {
+  if (!window._fb) throw new Error('Firebase ยังไม่พร้อม');
+  const { db, ref, set } = window._fb;
+  await set(ref(db, FB_NOTES_PATH + '/' + kpiId), text);
+}
+
+async function fbLoadNotes() {
+  if (!window._fb) return;
+  const { db, ref, get } = window._fb;
+  try {
+    const snap = await get(ref(db, FB_NOTES_PATH));
+    if (snap.exists()) {
+      const notes = snap.val();
+      for (let key in notes) {
+        window.embeddedNotes[key] = notes[key];
+        localStorage.setItem('kpi_note_' + key, notes[key]);
+      }
+      // อัปเดตปุ่มที่มี note อยู่ให้แสดงสัญลักษณ์
+      document.querySelectorAll('.note-btn').forEach(btn => {
+        let kc = btn.closest('.kc');
+        let kpiNumStr = kc.querySelector('.kc-num').innerText;
+        let kpiNum = kpiNumStr.replace('ตัวชี้วัดที่','').replace('ตัวชี้วัด','').trim();
+        if (notes[kpiNum]) btn.innerHTML = '📝 วิเคราะห์ ✓';
+      });
+      console.log('🔥 โหลด Notes จาก Firebase สำเร็จ');
+    }
+  } catch(err) {
+    console.error('โหลด Notes จาก Firebase ไม่สำเร็จ:', err);
+  }
+}
+
+// ── Modal ─────────────────────────────────────────────────
+function openNoteModal(btn) {
+  let kc = btn.closest('.kc');
+  let kpiNumStr = kc.querySelector('.kc-num').innerText;
+  let kpiNum = kpiNumStr.replace('ตัวชี้วัดที่','').replace('ตัวชี้วัด','').trim();
+  currentKpiId = kpiNum;
+  document.getElementById('noteModalTitle').innerText = 'คำชี้แจง ตัวชี้วัดที่ ' + kpiNum;
+  let savedVal = localStorage.getItem('kpi_note_' + kpiNum) || window.embeddedNotes[kpiNum] || '';
+  document.getElementById('noteTextarea').value = savedVal;
+  document.getElementById('noteModal').style.display = 'flex';
+}
+
+function closeNoteModal() {
+  document.getElementById('noteModal').style.display = 'none';
+}
+
+async function saveNote() {
+  if (!currentKpiId) return;
+  let val = document.getElementById('noteTextarea').value;
+  let btnSave = document.querySelector('.btn-save');
+  let originalText = btnSave.innerText;
+
+  localStorage.setItem('kpi_note_' + currentKpiId, val);
+  window.embeddedNotes[currentKpiId] = val;
+
+  btnSave.innerText = '⏳ กำลังบันทึก...';
+  btnSave.disabled = true;
+
+  try {
+    await fbSaveNote(currentKpiId, val);
+    btnSave.innerText = '✓ บันทึกแล้ว!';
+    setTimeout(() => { closeNoteModal(); btnSave.innerText = originalText; btnSave.disabled = false; }, 900);
+  } catch(err) {
+    alert('บันทึกลง Firebase ไม่สำเร็จ: ' + err.message + '\n(บันทึกลงเครื่องแล้ว)');
+    closeNoteModal();
+    btnSave.innerText = originalText;
+    btnSave.disabled = false;
+  }
+}
+
+// ── Init ──────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.kc-head').forEach(head => {
+    if (!head.querySelector('.note-btn')) {
+      let btn = document.createElement('button');
+      btn.className = 'note-btn';
+      btn.innerHTML = '📝 วิเคราะห์';
+      btn.title = 'หมายเหตุ/วิเคราะห์ปัญหา';
+      btn.onclick = function() { openNoteModal(this); };
+      head.appendChild(btn);
+    }
+  });
+});
+
+window.addEventListener('firebaseReady', () => {
+  fbLoadNotes();
+});
+</script>
+</body>
+</html>
